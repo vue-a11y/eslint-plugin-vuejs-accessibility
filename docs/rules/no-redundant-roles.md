@@ -23,8 +23,21 @@ The default options for this rule allow an implicit role of `navigation` to be a
 <template>
   <div />
   <button role="presentation" />
+  <a
+    :href="disabled ? undefined : '/next'"
+    :aria-disabled="disabled"
+    role="link"
+  >
+    Next page
+  </a>
 </template>
 ```
+
+A link can keep its explicit role when a binding explicitly returns `null` or
+`undefined` and Vue removes `href`, as in the
+[disabled link example](https://www.w3.org/TR/html-aria/#example-communicate-a-disabled-link-with-aria).
+A choice between two URLs still has an implicit link role. This rule does not
+infer the types of variables in the template.
 
 ### ❌ Fail
 
