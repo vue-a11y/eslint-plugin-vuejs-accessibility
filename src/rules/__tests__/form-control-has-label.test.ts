@@ -66,6 +66,11 @@ makeRuleTester("form-control-has-label", rule, {
       code: "<div><b-form-input /></div>",
       options: [{ controlComponents: ["b-form-input"] }],
       errors: [{ messageId: "default" }]
+    },
+    {
+      code: "<div><CustomInput /></div>",
+      options: [{ controlComponents: ["CustomInput"] }],
+      errors: [{ messageId: "default" }]
     }
   ]
 });

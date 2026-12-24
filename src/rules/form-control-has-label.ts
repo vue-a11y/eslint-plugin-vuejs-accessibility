@@ -12,7 +12,8 @@ import {
   hasAriaLabel,
   isAriaHidden,
   isMatchingElement,
-  makeDocsURL
+  makeDocsURL,
+  makeKebabCase
 } from "../utils";
 
 function isLabelElement(
@@ -107,7 +108,7 @@ const rule: Rule.RuleModule = {
           "meter",
           "output",
           "progress",
-          ...(options.controlComponents || [])
+          ...(options.controlComponents || []).map(makeKebabCase)
         ];
 
         const elementType = getElementType(node);
