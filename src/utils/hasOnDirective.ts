@@ -11,6 +11,7 @@ function hasOnDirective(node: AST.VElement, name: string) {
       attribute.value &&
       attribute.value.expression &&
       (attribute.value.expression.type === "Identifier" ||
+        attribute.value.expression.type === "MemberExpression" ||
         !!(attribute.value.expression as any).body)
     );
   });
