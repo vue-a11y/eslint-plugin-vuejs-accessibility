@@ -50,11 +50,15 @@ const ruleByElement: RuleByElement = {
     }
   },
   'input[type="image"]'(context, node) {
+    // custom components don't need the type, they are mapped in the options
     if (
-      getElementAttributeValue(node, "type") === "image" &&
-      !hasAriaLabel(node) &&
-      !getElementAttributeValue(node, "alt")
+      getElementType(node) === "input" &&
+      getElementAttributeValue(node, "type") !== "image"
     ) {
+      return;
+    }
+
+    if (!hasAriaLabel(node) && !getElementAttributeValue(node, "alt")) {
       context.report({ node, messageId: "input" });
     }
   }
@@ -108,7 +112,7 @@ const rule: Rule.RuleModule = {
       elementTypes[elementKey] = element;
 
       (options[element] || []).forEach((matchedElement: string) => {
-        elementTypes[makeKebabCase(matchedElement)] = elementKey;
+        elementTypes[makeKebabCase(matchedElement)] = element;
       });
     });
 
