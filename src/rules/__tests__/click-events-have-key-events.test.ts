@@ -6,6 +6,7 @@ makeRuleTester("click-events-have-key-events", rule, {
     "<div @click='void 0' @keydown='void 0' />",
     "<div @click='void 0' @keyup='void 0' />",
     "<div @click='void 0' @keypress='void 0' />",
+    "<div @click='void 0' @keydown='handlers.keydown' />",
     "<div @click='void 0' @keydown='void 0' @keydown='baz' />",
     "<div class='void 0' />",
     "<div @click='void 0' aria-hidden />",
@@ -28,6 +29,7 @@ makeRuleTester("click-events-have-key-events", rule, {
   ],
   invalid: [
     "<div @click='toggle'>",
+    "<div @click='handlers.click' />",
     "<div @click='void 0' />",
     "<div @click='void 0' role='undefined' />",
     "<section @click='void 0' />",
