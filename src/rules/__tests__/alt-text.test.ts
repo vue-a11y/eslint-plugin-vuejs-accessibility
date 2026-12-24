@@ -12,7 +12,15 @@ makeRuleTester("alt-text", rule, {
     "<object title='foo' />",
     "<object>test</object>",
     "<input :type='image' alt='This is descriptive!' />",
-    "<input :type='true' />"
+    "<input :type='true' />",
+    {
+      code: "<ImageInput alt='This is descriptive!' />",
+      options: [{ 'input[type="image"]': ["ImageInput"] }]
+    },
+    {
+      code: "<input type='text' />",
+      options: [{ 'input[type="image"]': ["ImageInput"] }]
+    }
   ],
   invalid: [
     {
@@ -48,6 +56,11 @@ makeRuleTester("alt-text", rule, {
       code: "<CustomImage />",
       options: [{ img: ["custom-image"] }],
       errors: [{ messageId: "imgMissingAlt" }]
+    },
+    {
+      code: "<ImageInput />",
+      options: [{ 'input[type="image"]': ["ImageInput"] }],
+      errors: [{ messageId: "input" }]
     }
   ]
 });
