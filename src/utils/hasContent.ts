@@ -3,14 +3,8 @@ import type { AST } from "vue-eslint-parser";
 import getElementAttributeValue from "./getElementAttributeValue";
 import getElementType from "./getElementType";
 import hasAccessibleChild from "./hasAccessibleChild";
+import hasDirective from "./hasDirective";
 import isHiddenFromScreenReader from "./isHiddenFromScreenReader";
-
-function hasDirective(node: AST.VElement, name: string) {
-  return node.startTag.attributes.some(
-    (attribute) =>
-      attribute.directive && attribute.key.name.name === name.toLowerCase()
-  );
-}
 
 function hasChildWithDirective(node: AST.VElement, name: string): boolean {
   return node.children.some(
