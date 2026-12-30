@@ -47,7 +47,20 @@ makeRuleTester("form-control-has-label", rule, {
     "<textarea title='test'></textarea>",
     "<textarea :title='test'></textarea>",
     "<select title='test'></select>",
-    "<select :title='test'></select>"
+    "<select :title='test'></select>",
+    {
+      code: "<input type='text' v-tooltip='name' />",
+      options: [{ accessibleDirectives: ["tooltip"] }]
+    },
+    {
+      code: "<b-form-input v-fieldLabel='name' />",
+      options: [
+        {
+          controlComponents: ["b-form-input"],
+          accessibleDirectives: ["tooltip", "fieldLabel"]
+        }
+      ]
+    }
   ],
   invalid: [
     "<label for=''>text</label><input type='text' />",
@@ -62,6 +75,22 @@ makeRuleTester("form-control-has-label", rule, {
     "<input type='text' title='' />",
     "<input type='text' :title='\"\"' />",
     "<input type='text' title />",
+    "<input type='text' v-tooltip='name' />",
+    {
+      code: "<input type='text' :tooltip='name' />",
+      options: [{ accessibleDirectives: ["tooltip"] }],
+      errors: [{ messageId: "default" }]
+    },
+    {
+      code: "<select><option v-tooltip='name'>One</option></select>",
+      options: [{ accessibleDirectives: ["tooltip"] }],
+      errors: [{ messageId: "default" }]
+    },
+    {
+      code: "<div v-tooltip='name'><textarea v-model='value'></textarea></div>",
+      options: [{ accessibleDirectives: ["tooltip"] }],
+      errors: [{ messageId: "default" }]
+    },
     {
       code: "<div><b-form-input /></div>",
       options: [{ controlComponents: ["b-form-input"] }],

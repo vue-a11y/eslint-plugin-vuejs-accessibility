@@ -2,7 +2,9 @@ import type { Rule } from "eslint";
 import type { AST } from "vue-eslint-parser";
 
 interface FormControlHasLabelOptions {
-  labelComponents: string[];
+  labelComponents?: string[];
+  controlComponents?: string[];
+  accessibleDirectives?: string[];
 }
 
 import {
@@ -10,6 +12,7 @@ import {
   getElementAttributeValue,
   getElementType,
   hasAriaLabel,
+  hasDirective,
   isAriaHidden,
   isMatchingElement,
   makeDocsURL
@@ -91,15 +94,24 @@ const rule: Rule.RuleModule = {
               type: "string"
             },
             uniqueItems: true
+          },
+          accessibleDirectives: {
+            type: "array",
+            items: {
+              type: "string"
+            },
+            uniqueItems: true
           }
         }
       }
     ]
   },
   create(context) {
+    const options: FormControlHasLabelOptions = context.options[0] || {};
+    const { accessibleDirectives = [] } = options;
+
     return defineTemplateBodyVisitor(context, {
       VElement(node) {
-        const options = context.options[0] || {};
         const controlComponents = [
           "input",
           "textarea",
@@ -127,6 +139,7 @@ const rule: Rule.RuleModule = {
         if (
           !isAriaHidden(node) &&
           !hasAriaLabel(node) &&
+          !accessibleDirectives.some((name) => hasDirective(node, name)) &&
           !hasNestedLabelElement(node, options) &&
           !hasIdForLabelElement(node) &&
           !hasTitle(node)
